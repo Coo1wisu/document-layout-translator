@@ -1,0 +1,4 @@
+# 插入一行即可：id 全局唯一，name 必须等于 package.json 的 name
+- insert:
+    - id: kwisu-document-layout-translator
+      name: '@kwisu/document-layout-translator'

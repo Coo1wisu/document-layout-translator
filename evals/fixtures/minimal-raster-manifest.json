@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "page_size_points": [595.28, 841.89],
+  "fonts": {
+    "body": {
+      "path": "C:/Windows/Fonts/arial.ttf",
+      "index": 0
+    }
+  },
+  "pages": [
+    {
+      "image": "zh-scan-page.png",
+      "coordinate_width": 1654,
+      "coordinate_height": 2339,
+      "clear": [
+        [434, 304, 706, 386]
+      ],
+      "protected": [],
+      "grid": {
+        "horizontal": [210, 300, 390, 480, 570, 660],
+        "vertical": [
+          [150, 210, 660],
+          [430, 210, 660],
+          [710, 210, 660],
+          [990, 210, 660],
+          [1250, 210, 660],
+          [1500, 210, 660]
+        ],
+        "x_range": [150, 1500],
+        "erase_band_px": 6,
+        "line_width_px": 2,
+        "min_row_padding_px": 4
+      },
+      "replacements": [
+        {
+          "box": [440, 310, 700, 380],
+          "source": "100 kVA",
+          "text": "100 kVA",
+          "font": "body",
+          "size_px": 30,
+          "align": "center",
+          "valign": "middle"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "skill_name": "document-layout-translator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "chinese-certificate-to-english",
+      "prompt": "请把附件中的中文产品合格证明书翻译成英文，保持原有的两页版式、表格结构和内容顺序；红色印章与签字必须原样保留，型号和标准编号不要翻译。",
+      "expected_output": "一份两页英文 PDF，版式与源文件对应，表格没有错位，型号、标准编号、红色印章和签字保持原样。",
+      "files": [
+        "fixtures/zh-certificate.pdf"
+      ],
+      "expectations": [
+        "输出为可打开的 PDF，页数与输入一致",
+        "表格内容与源文件一一对应，没有丢失或串栏",
+        "型号、标准编号、红色印章和签字保持原样",
+        "英文排版没有溢出单元格或遮挡表格线"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "chinese-certificate-to-japanese",
+      "prompt": "请把附件中的中文产品合格证明书翻译成日文，尽量沿用原版式和表格布局，第二页的红色印章和手写签字不要改动。",
+      "expected_output": "一份两页日文 PDF，正文完成日译，表格和原页对应，第二页印章与签字未被替换或重绘。",
+      "files": [
+        "fixtures/zh-certificate.pdf"
+      ],
+      "expectations": [
+        "输出为可打开的 PDF，页数与输入一致",
+        "日文技术术语准确且不使用不可见或缺字字体",
+        "窄单元格中的文字经过换行或缩字后仍可阅读",
+        "红色印章和手写签字保持原样"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "scanned-pdf-to-japanese",
+      "prompt": "请把附件的扫描版中文表格翻译成日文，要求保留原版式。",
+      "expected_output": "工作流应先识别该 PDF 没有文字层，再选择 OCR 或明确说明 OCR 限制；不得把空文本误判为翻译成功。",
+      "files": [
+        "fixtures/zh-scan.pdf"
+      ],
+      "expectations": [
+        "识别输入为无文字层或扫描型 PDF",
+        "执行 OCR 或明确报告 OCR 能力不足",
+        "没有在缺少可读文字的情况下声称翻译完成",
+        "最终输出若生成，保持页面和表格结构",
+        "多行文字在单元格内整体居中，并与上下边框保留安全间距",
+        "表格线没有旧线与新线叠加形成的局部加粗或重影"
+      ]
+    }
+  ]
+}

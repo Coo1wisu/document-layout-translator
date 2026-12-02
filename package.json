@@ -1,0 +1,62 @@
+{
+  "name": "@kwisu/document-layout-translator",
+  "version": "0.5.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "保版式文档翻译：中/英/日之间翻译 PDF、Office、HTML、图片，保留页面结构、表格关系与 Logo/印章/签字",
+  "type": "module",
+  "main": "./lib/index.js",
+  "scripts": {
+    "test": "node tests/run-tests.mjs"
+  },
+  "files": [
+    "lib",
+    "SKILL.md",
+    "scripts/*.py",
+    "references",
+    "requirements.txt",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "skills",
+    "translation",
+    "pdf",
+    "layout"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0",
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "market": {
+      "title": {
+        "en": "Document Layout Translator",
+        "zh": "保版式文档翻译"
+      },
+      "description": {
+        "en": "Translate PDF/Office/HTML documents between Chinese, English and Japanese while preserving page layout, tables, logos, stamps and signatures.",
+        "zh": "在中文、英文、日文之间翻译 PDF/Office/HTML 文档，保留页面结构、表格、Logo、印章与签字。"
+      },
+      "keywords": [
+        "translation",
+        "pdf",
+        "docx",
+        "layout"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/Coo1wisu/Skills.git",
+    "directory": "codex/document-layout-translator"
+  },
+  "license": "MIT"
+}

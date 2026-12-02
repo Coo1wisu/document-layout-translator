@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "dpi": 200,
+  "fonts": {
+    "body": {
+      "path": "C:/Windows/Fonts/arial.ttf",
+      "index": 0
+    }
+  },
+  "pages": [
+    {
+      "index": 0,
+      "replacements": [
+        {
+          "box": [190, 160, 405, 190],
+          "source": "环氧浇注干式变压器",
+          "text": "Dry-Type Transformer",
+          "font": "body",
+          "size": 18,
+          "align": "center",
+          "valign": "middle"
+        }
+      ]
+    }
+  ]
+}
