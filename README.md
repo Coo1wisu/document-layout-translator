@@ -51,22 +51,26 @@
 
 ### DeepSeek Harness
 
-在插件页添加：
+在插件页的「添加插件」里填仓库地址（带 tag，版本可固定）：
 
 ```text
-@kwisu/document-layout-translator
+git+https://github.com/Coo1wisu/document-layout-translator.git#v0.5.5
 ```
 
-技能安装后，文件位于 `node_modules/@kwisu/document-layout-translator`。以下命令都在该目录执行。
+安装后文件位于 profile 的 `node_modules/@kwisu/document-layout-translator`，以下命令都在该目录执行。
+
+> npm 上也有同名包，但发布节奏可能落后于仓库；以本仓库的 tag 为准。
 
 ### Codex、Claude Code 与其他 Agent
 
 ```bash
-npm install --no-save @kwisu/document-layout-translator
-cp -r node_modules/@kwisu/document-layout-translator "$AGENT_SKILL_DIR/"
+git clone --branch v0.5.5 https://github.com/Coo1wisu/document-layout-translator.git \
+  "$AGENT_SKILL_DIR/document-layout-translator"
 ```
 
 `AGENT_SKILL_DIR` 是宿主读取 Skill 的根目录。常见宿主的默认位置和 Windows 命令见 [`references/install-hosts.md`](references/install-hosts.md)。
+
+克隆安装的目录带 `.git`，可以直接用下面的更新命令升级；复制安装的目录则需要重新拷贝或加 `--force-copy`。
 
 ## 配置
 
