@@ -3,7 +3,7 @@ name: document-layout-translator
 description: "Translate PDF, Office, HTML, Markdown, and image documents into the user's requested language while preserving page layout and protected artwork such as logos, stamps, and signatures. Chinese, English, and Japanese are the primary tested languages; other languages are supported when the host translation model and available fonts can handle them. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
 compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, and Poppler. Fonts and OCR engines are not bundled. Native DOCX/XLSX/PPTX handling depends on available document, spreadsheet, and presentation capabilities in the host."
 metadata:
-  version: "0.5.5"
+  version: "0.5.6"
   whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into any requested language and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Chinese, English, and Japanese are the primary tested languages; verify font and text-shaping support for other scripts. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation

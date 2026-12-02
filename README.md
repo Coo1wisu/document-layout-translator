@@ -1,6 +1,6 @@
 <p align="center">
   <img src="./assets/readme/hero.svg" width="100%"
-       alt="Document Layout Translator converts a source document into the requested target language while preserving its table layout and red seal">
+       alt="示意图：文档被翻译成目标语言后，表格结构与红色印章保持不变">
 </p>
 
 # Document Layout Translator
@@ -21,12 +21,12 @@
 
 ## 语言能力
 
-这不是只支持固定语言对的翻译器。工作流从用户指定的目标语言出发，不把中、英、日当成允许列表：
+这不是只支持固定语言对的翻译器。工作流从用户指定的目标语言出发：
 
 - 中文、英文、日文是当前完整验证语言，现有的专项规则和测试也以这三种语言为重点。
 - 德语、法语、西班牙语等拉丁文字，以及俄语等西里尔文字，通常可以复用现有换行和缩字逻辑。
-- 阿拉伯文、希伯来文等从右到左文字需要双向文本支持；印地语、泰文等复杂文字需要正确的 shaping。
-- 渲染字体必须覆盖目标字符，复杂文字整形也必须由实际渲染环境支持；现有脚本不保证这两项自动成立，交付前必须逐页确认。
+- 阿拉伯文、希伯来文等从右到左文字需要双向文本支持；印地语、泰文等复杂文字需要正确的文字整形。
+- 渲染字体必须覆盖目标字符，复杂文字的整形也必须由实际渲染环境支持；现有脚本不保证这两项自动成立，交付前必须逐页确认。
 
 因此，示例中的德语等目标语言代表可扩展方向，不是另一套封闭语言清单。
 
@@ -52,13 +52,13 @@
 把仓库克隆到你所使用 agent 的技能目录，目录名保持 `document-layout-translator`：
 
 ```bash
-git clone --branch v0.5.5 https://github.com/Coo1wisu/document-layout-translator.git \
+git clone https://github.com/Coo1wisu/document-layout-translator.git \
   "<技能目录>/document-layout-translator"
 ```
 
 技能目录的具体位置由你使用的 agent 决定，装好后确认该目录下有 `SKILL.md`。下文所有命令都在这个目录里执行。
 
-克隆安装的目录带 `.git`，可以直接用「更新」里的命令升级；复制安装的目录需要重新拷贝或加 `--force-copy`。
+克隆安装的目录带 `.git`，可以直接用「更新」里的命令升级；复制安装的目录需要重新拷贝或加 `--force-copy`。需要固定版本时，克隆时加 `--branch <tag>`，可用 tag 见仓库的 Releases 页面。
 
 ## 配置
 
