@@ -3,7 +3,7 @@ name: document-layout-translator
 description: "Translate PDF, Office, HTML, Markdown, and image documents between Chinese, English, and Japanese while preserving page layout and protected artwork such as logos, stamps, and signatures. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
 compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, and Poppler. Fonts and OCR engines are not bundled. Native DOCX/XLSX/PPTX handling depends on available document, spreadsheet, and presentation capabilities in the host."
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
   whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into Chinese, English or Japanese and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation
@@ -132,6 +132,18 @@ Office 文件优先直接编辑原文件并导出。PDF 文字层使用坐标覆
 - 用户要求保留手写签名等内容可检索，但又不接受图像覆盖层；
 - 源文件的页码、页面尺寸或表格结构无法可靠恢复。
 
+## 版本与更新
+
+当前版本由 `package.json` 与本文 `metadata.version` 共同声明。
+
+用户询问版本、或问“有没有新版本”时，运行：
+
+```text
+python scripts/check_update.py
+```
+
+脚本只依赖 Python 标准库，不写文件、不改动已安装的技能。退出码：0 已是最新，1 有新版本，2 检查失败（离线、证书或速率限制）。检查失败时如实说明网络不可用，不要凭记忆报版本号。
+
 ## 资源导航
 
 - 需要按源文件格式选择处理方法时，读 [format-routing.md](references/format-routing.md)。
@@ -145,4 +157,5 @@ Office 文件优先直接编辑原文件并导出。PDF 文字层使用坐标覆
 - 需要生成 PDF 覆盖层时，运行 `scripts/render_pdf_overlay.py`。
 - 需要生成原文与译文的对照版时，运行 `scripts/compose_bilingual.py`。
 - 需要处理扫描页或图片页时，运行 `scripts/render_raster_overlay.py`。
+- 需要确认是否有新版本时，运行 `scripts/check_update.py`。
 - 安装、依赖和兼容范围见 [README.md](README.md)。

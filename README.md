@@ -68,6 +68,23 @@ tar -xzf kwisu-document-layout-translator-*.tgz
 - 其他宿主：重新执行一遍安装命令覆盖复制即可。升级不会改动你本机的 Python 依赖和字体配置。
 - 卸载：删除对应技能目录（DSH 则在插件页移除插件）。
 
+## 更新
+
+包内带一个只读的版本检查脚本，任何宿主都能直接运行：
+
+```text
+python scripts/check_update.py
+```
+
+输出当前版本、GitHub 上最新的 tag，以及是否可用。退出码：`0` 已是最新，`1` 有新版本，`2` 检查失败（离线、证书或速率限制）。加 `--json` 便于脚本解析，`--repo owner/name` 可指向镜像或 fork。
+
+升级方式：
+
+- **DSH**：插件页重新添加新 tag 的地址；
+- **其他 agent**：在技能目录里 `git fetch --tags && git checkout v<版本>`，或用 `git clone --branch v<版本>` 整体替换。
+
+检查脚本不写文件、不改动已安装内容，联网失败时如实报告，不会凭记忆给出版本号。
+
 ## 运行前检查
 
 进入技能目录，安装 Python 依赖：
