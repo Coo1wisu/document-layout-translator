@@ -49,28 +49,16 @@
 
 ## 快速开始
 
-### DeepSeek Harness
-
-在插件页的「添加插件」里填仓库地址（带 tag，版本可固定）：
-
-```text
-git+https://github.com/Coo1wisu/document-layout-translator.git#v0.5.5
-```
-
-安装后文件位于 profile 的 `node_modules/@kwisu/document-layout-translator`，以下命令都在该目录执行。
-
-> npm 上也有同名包，但发布节奏可能落后于仓库；以本仓库的 tag 为准。
-
-### Codex、Claude Code 与其他 Agent
+把仓库克隆到你所使用 agent 的技能目录，目录名保持 `document-layout-translator`：
 
 ```bash
 git clone --branch v0.5.5 https://github.com/Coo1wisu/document-layout-translator.git \
-  "$AGENT_SKILL_DIR/document-layout-translator"
+  "<技能目录>/document-layout-translator"
 ```
 
-`AGENT_SKILL_DIR` 是宿主读取 Skill 的根目录。常见宿主的默认位置和 Windows 命令见 [`references/install-hosts.md`](references/install-hosts.md)。
+技能目录的具体位置由你使用的 agent 决定，装好后确认该目录下有 `SKILL.md`。下文所有命令都在这个目录里执行。
 
-克隆安装的目录带 `.git`，可以直接用下面的更新命令升级；复制安装的目录则需要重新拷贝或加 `--force-copy`。
+克隆安装的目录带 `.git`，可以直接用「更新」里的命令升级；复制安装的目录需要重新拷贝或加 `--force-copy`。
 
 ## 配置
 
@@ -86,7 +74,7 @@ python scripts/update.py --check     # 显示目标版本和安装方式
 python scripts/update.py --yes       # 确认后更新到最新 tag
 ```
 
-- DSH 建议在插件页升级，避免绕过 profile 的包管理。
+- 通过宿主自带的插件/包管理器安装的，优先用管理器自己的升级入口。
 - git 安装目录可按 tag 更新；普通复制目录默认不覆盖，需显式加 `--force-copy`。
 - 更新后需要重载宿主或新开一轮对话，才能读到新版本正文。
 - 检查失败会如实报告网络、证书或限流问题，不猜测远端版本。
@@ -208,7 +196,7 @@ npm test
 - 覆盖清单防覆盖；
 - 横竖页自动方向与混排；
 - 长文本拆页；
-- DSH Provider 的 `list()` / `get()` 和触发描述回退。
+- 技能加载与触发描述回退（`list()` / `get()`）。
 
 ## 已知限制
 
@@ -222,7 +210,6 @@ npm test
 
 ## 更多文档
 
-- [安装到不同宿主](references/install-hosts.md)
 - [输出模式与路由](references/output-modes.md)
 - [PDF 覆盖清单](references/pdf-overlay-manifest.md)
 - [扫描表单处理](references/scanned-forms.md)

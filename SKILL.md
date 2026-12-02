@@ -149,10 +149,10 @@ python scripts/check_update.py
 
 1. 运行 `python scripts/update.py --check`，把当前版本、目标版本和安装方式告诉用户；
 2. 有新版本时执行更新：
-   - 本机有 DSH 插件管理器（`plugin_manager` 工具可用）：用 `install_bundle` 重新安装 `git+https://github.com/Coo1wisu/document-layout-translator.git#<新 tag>`，不要直接覆盖 profile 里的文件；
+   - 若当前宿主提供插件/包管理器：走它的升级入口重新安装 `git+https://github.com/Coo1wisu/document-layout-translator.git#<新 tag>`，不要绕过管理器直接覆盖受管目录；
    - 否则运行 `python scripts/update.py --yes`；目录不是 git 仓库时加 `--force-copy`；
    - git 报证书错误时，先说明原因，再考虑 `--insecure-git`；
-3. 更新后报告结果，并提醒用户：当前会话里的技能正文仍是旧内容，需要新开一轮对话（DSH 可重启插件）才会生效。
+3. 更新后报告结果，并提醒用户：当前会话里的技能正文仍是旧内容，需要新开一轮对话或重载宿主才会生效。
 
 不要替用户升级到 `main` 分支或未打 tag 的提交；只升到发布的 tag。
 
