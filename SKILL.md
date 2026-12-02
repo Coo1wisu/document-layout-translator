@@ -1,10 +1,10 @@
 ---
 name: document-layout-translator
-description: "Translate PDF, Office, HTML, Markdown, and image documents between Chinese, English, and Japanese while preserving page layout and protected artwork such as logos, stamps, and signatures. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
+description: "Translate PDF, Office, HTML, Markdown, and image documents into the user's requested language while preserving page layout and protected artwork such as logos, stamps, and signatures. Chinese, English, and Japanese are the primary tested languages; other languages are supported when the host translation model and available fonts can handle them. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
 compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, and Poppler. Fonts and OCR engines are not bundled. Native DOCX/XLSX/PPTX handling depends on available document, spreadsheet, and presentation capabilities in the host."
 metadata:
-  version: "0.5.3"
-  whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into Chinese, English or Japanese and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
+  version: "0.5.4"
+  whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into any requested language and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Chinese, English, and Japanese are the primary tested languages; verify font and text-shaping support for other scripts. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation
   distilled-on: 2026-11-10
@@ -14,9 +14,9 @@ metadata:
 
 ## 目标
 
-交付中文、英文或日文译稿，同时让原始文件继续充当版式和视觉的真实来源。成果必须保留页面结构、阅读顺序、表格关系，以及不应被翻译的标识、公式、Logo、印章和签字。
+交付目标语言译稿，同时让原始文件继续充当版式和视觉的真实来源。成果必须保留页面结构、阅读顺序、表格关系，以及不应被翻译的标识、公式、Logo、印章和签字。
 
-本 Skill 面向横向排版的 PDF、Word、Excel、PowerPoint、HTML、Markdown 和图片。它负责“保版式翻译”，不负责自由重排、重新设计或普通纯文本翻译。
+本 Skill 面向横向排版的 PDF、Word、Excel、PowerPoint、HTML、Markdown 和图片。中文、英文、日文是当前重点验证语言；其他语言需确认字体覆盖，复杂文字系统还需确认文字整形能力。它负责“保版式翻译”，不负责自由重排、重新设计或普通纯文本翻译。
 
 ## 开始前
 
@@ -28,7 +28,7 @@ metadata:
 
 第一次使用前运行 `scripts/check_environment.py`。PDF 文字层使用 `--profile pdf`，扫描 PDF 使用 `--profile scan`，已栅格化图片使用 `--profile raster`。需要 OCR 时用 `--ocr-backend auto` 或指定 `tesseract`、`paddleocr`、`rapidocr`、`easyocr`、`xiaomi-ocr`。缺少必需项时先按输出提示安装，不要继续生成成品。
 
-渲染前必须先确定中文字体：清单生成与 PDF 覆盖用 `--font PATH` 或 `DLT_CJK_FONT`，对照版用 `--font-body` / `--font-head` 或对应环境变量。字体不内置，缺失时脚本会报错，不允许静默回退。
+渲染前必须先确定覆盖目标语言字符的字体：清单生成与 PDF 覆盖用 `--font PATH` 或 `DLT_CJK_FONT`，对照版用 `--font-body` / `--font-head` 或对应环境变量。字体不内置，缺失时脚本会报错，不允许静默回退。`DLT_CJK_FONT` 是兼容旧版本的变量名，接受覆盖目标语言的任意 TTF/TTC。
 
 ## 选择路线
 
@@ -78,6 +78,7 @@ python scripts/preflight_document.py <source-file> --json
 - 中文转日文通常长度接近，但仍需检查窄列和换行。
 - 中文或日文转英文通常变长，优先换行，其次小幅缩字，避免压缩到不可读。
 - 英文转中文通常变短，保持原对齐和行距，不无故放大。
+- 其他语言按目标文字的典型长度和断行规则处理；RTL 或复杂文字必须先确认渲染器具备双向文本和 shaping 能力。
 - 单词、编号和单位避免在中间断行。
 
 语言与 QA 细节见 [localization-qa.md](references/localization-qa.md)。

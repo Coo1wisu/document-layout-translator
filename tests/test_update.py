@@ -58,6 +58,15 @@ class GitCheckoutTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 update.git_checkout(root, "v9.9.9", insecure=False)
 
+    def test_dirty_worktree_is_not_discarded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            version_file = self._make_repo(root)
+            version_file.write_text("local edit\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                update.git_checkout(root, "v0.0.1", insecure=False)
+            self.assertEqual(version_file.read_text(encoding="utf-8"), "local edit\n")
+
 
 class MainFlowTest(unittest.TestCase):
     def test_check_mode_does_not_modify(self):

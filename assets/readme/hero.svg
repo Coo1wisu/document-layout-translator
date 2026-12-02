@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="360" viewBox="0 0 1200 360"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Document Layout Translator</title>
+  <desc id="desc">A document page becomes a translated page with the same table structure while a red seal remains protected.</desc>
+
+  <defs>
+    <pattern id="paper-lines" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 17.5H18" stroke="#D8D2C6" stroke-width="0.8"/>
+    </pattern>
+    <clipPath id="source-page">
+      <rect x="662" y="62" width="216" height="242" rx="12"/>
+    </clipPath>
+    <clipPath id="target-page">
+      <rect x="918" y="48" width="220" height="256" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="#F2EEE5"/>
+  <rect x="24" y="24" width="1152" height="312" rx="22" fill="#FBF9F4" stroke="#D9D2C5" stroke-width="1.5"/>
+  <path d="M670 312H1152" stroke="#DDD5C7" stroke-width="1.5"/>
+
+  <g id="title-block" transform="translate(62 58)">
+    <text x="0" y="0" fill="#C54B35" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+          font-size="17" font-weight="700" letter-spacing="2.2">MULTILINGUAL · LAYOUT-PRESERVING</text>
+    <text x="0" y="58" fill="#17212B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+          font-size="48" font-weight="750">Document Layout</text>
+    <text x="0" y="110" fill="#17212B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+          font-size="48" font-weight="750">Translator</text>
+    <text x="0" y="151" fill="#5F6A72" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+          font-size="21">任意目标语言，保留表格、编号与印章签字</text>
+    <g transform="translate(0 174)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#6B6258">
+      <rect x="0" y="0" width="66" height="34" rx="17" fill="#E8E1D5"/>
+      <text x="33" y="22" text-anchor="middle">PDF</text>
+      <rect x="76" y="0" width="92" height="34" rx="17" fill="#E8E1D5"/>
+      <text x="122" y="22" text-anchor="middle">OFFICE</text>
+      <rect x="178" y="0" width="66" height="34" rx="17" fill="#E8E1D5"/>
+      <text x="211" y="22" text-anchor="middle">HTML</text>
+      <rect x="254" y="0" width="66" height="34" rx="17" fill="#E8E1D5"/>
+      <text x="287" y="22" text-anchor="middle">SCAN</text>
+    </g>
+    <text x="0" y="245" fill="#7D756B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+          font-size="16">结构感知 · 多语言 · 保护区隔离 · 可视化验收</text>
+  </g>
+
+  <g id="page-pair">
+    <rect x="652" y="52" width="236" height="262" rx="16" fill="#EAE3D7"/>
+    <rect x="908" y="38" width="240" height="276" rx="16" fill="#E5EEE9"/>
+
+    <g clip-path="url(#source-page)">
+      <rect x="662" y="62" width="216" height="242" fill="#FFFEFB"/>
+      <rect x="678" y="78" width="184" height="210" fill="url(#paper-lines)" opacity="0.72"/>
+      <rect x="678" y="78" width="184" height="210" fill="none" stroke="#B9B0A3" stroke-width="1.5"/>
+      <text x="696" y="106" fill="#20262B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+            font-size="18" font-weight="700">验收单</text>
+      <rect x="694" y="120" width="152" height="26" fill="#F5F1E9" stroke="#AAA093"/>
+      <text x="704" y="138" fill="#766C61" font-family="ui-monospace,Menlo,monospace" font-size="12">HCGN100727</text>
+      <g stroke="#AAA093" fill="none">
+        <rect x="694" y="150" width="50" height="42"/>
+        <rect x="744" y="150" width="50" height="42"/>
+        <rect x="794" y="150" width="52" height="42"/>
+        <rect x="694" y="192" width="152" height="42"/>
+      </g>
+      <g fill="#5F574E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+         font-size="12">
+        <text x="706" y="175">型号</text>
+        <text x="756" y="175">数量</text>
+        <text x="806" y="175">结果</text>
+        <text x="706" y="216">验收内容 / 签章 / 日期</text>
+      </g>
+      <circle cx="806" cy="258" r="25" fill="none" stroke="#DB4437" stroke-width="4"/>
+      <path d="M791 258h30M806 243v30" stroke="#DB4437" stroke-width="2"/>
+    </g>
+
+    <path d="M885 190h20" stroke="#17212B" stroke-width="2.5"/>
+    <path d="m899 183 8 7-8 7" fill="none" stroke="#17212B" stroke-width="2.5"/>
+
+    <g clip-path="url(#target-page)">
+      <rect x="918" y="48" width="220" height="256" fill="#FFFFFF"/>
+      <rect x="934" y="64" width="188" height="224" fill="none" stroke="#8DAA9D" stroke-width="1.5"/>
+      <text x="952" y="94" fill="#173B32" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+            font-size="18" font-weight="700">ACCEPTANCE</text>
+      <rect x="950" y="108" width="156" height="26" fill="#EEF5F1" stroke="#8DAA9D"/>
+      <text x="960" y="126" fill="#517166" font-family="ui-monospace,Menlo,monospace" font-size="12">HCGN100727</text>
+      <g stroke="#8DAA9D" fill="none">
+        <rect x="950" y="138" width="52" height="42"/>
+        <rect x="1002" y="138" width="52" height="42"/>
+        <rect x="1054" y="138" width="52" height="42"/>
+        <rect x="950" y="180" width="156" height="42"/>
+      </g>
+      <g fill="#49665D" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif"
+         font-size="11">
+        <text x="961" y="163">MODEL</text>
+        <text x="1013" y="163">QTY</text>
+        <text x="1065" y="163">RESULT</text>
+        <text x="961" y="204">Content / stamp / date</text>
+      </g>
+      <circle cx="1068" cy="246" r="25" fill="none" stroke="#DB4437" stroke-width="4"/>
+      <path d="M1053 246h30M1068 231v30" stroke="#DB4437" stroke-width="2"/>
+    </g>
+
+    <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif">
+      <text x="662" y="338" fill="#766D62" font-size="15">原始结构</text>
+      <text x="918" y="338" fill="#49665D" font-size="15">目标版式 · 保护区不变</text>
+    </g>
+  </g>
+</svg>

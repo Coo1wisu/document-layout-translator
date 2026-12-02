@@ -8,18 +8,18 @@
 
 ## Codex
 
-默认为 `~/.agents/skills/`，Windows 是 `%USERPROFILE%\.agents\skills\`。
+把 `AGENT_SKILL_DIR` 设为当前 Codex 配置目录下的 `skills` 子目录。
 
 ```bash
-cp -r node_modules/@kwisu/document-layout-translator ~/.agents/skills/
+cp -r node_modules/@kwisu/document-layout-translator "$AGENT_SKILL_DIR/"
 ```
 
 ## Claude Code
 
-默认为 `~/.claude/skills/`，Windows 是 `%USERPROFILE%\.claude\skills\`。
+把 `AGENT_SKILL_DIR` 设为当前 Claude Code 配置目录下的 `skills` 子目录。
 
 ```bash
-cp -r node_modules/@kwisu/document-layout-translator ~/.claude/skills/
+cp -r node_modules/@kwisu/document-layout-translator "$AGENT_SKILL_DIR/"
 ```
 
 ## 其他 agent
@@ -39,4 +39,12 @@ cp -r node_modules/@kwisu/document-layout-translator "$AGENT_SKILL_DIR/"
 npm pack @kwisu/document-layout-translator
 tar -xzf kwisu-document-layout-translator-*.tgz
 cp -r package "$AGENT_SKILL_DIR/document-layout-translator"
+```
+
+Windows PowerShell：
+
+```powershell
+$env:AGENT_SKILL_DIR = "C:\path\to\host\skills"
+npm install --no-save @kwisu/document-layout-translator
+Copy-Item -Recurse node_modules\@kwisu\document-layout-translator $env:AGENT_SKILL_DIR
 ```

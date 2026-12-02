@@ -1,10 +1,10 @@
 {
   "name": "@kwisu/document-layout-translator",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "publishConfig": {
     "access": "public"
   },
-  "description": "保版式文档翻译：中/英/日之间翻译 PDF、Office、HTML、图片，保留页面结构、表格关系与 Logo/印章/签字",
+  "description": "多语言保版式文档翻译：目标语言不限中英日，保留 PDF、Office、HTML、图片的结构、表格关系与 Logo/印章/签字",
   "type": "module",
   "main": "./lib/index.js",
   "scripts": {
@@ -15,6 +15,7 @@
     "SKILL.md",
     "scripts/*.py",
     "references",
+    "assets",
     "requirements.txt",
     "cordis.patch.yml",
     "README.md"
@@ -42,8 +43,8 @@
         "zh": "保版式文档翻译"
       },
       "description": {
-        "en": "Translate PDF/Office/HTML documents between Chinese, English and Japanese while preserving page layout, tables, logos, stamps and signatures.",
-        "zh": "在中文、英文、日文之间翻译 PDF/Office/HTML 文档，保留页面结构、表格、Logo、印章与签字。"
+        "en": "Translate PDF/Office/HTML documents into any requested language while preserving page layout, tables, logos, stamps and signatures. Chinese, English and Japanese are the primary tested languages.",
+        "zh": "把 PDF/Office/HTML 文档翻译成任意指定目标语言，保留页面结构、表格、Logo、印章与签字。中、英、日为主要验证语言。"
       },
       "keywords": [
         "translation",
@@ -55,8 +56,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/Coo1wisu/Skills.git",
-    "directory": "codex/document-layout-translator"
+    "url": "git+https://github.com/Coo1wisu/document-layout-translator.git"
   },
+  "homepage": "https://github.com/Coo1wisu/document-layout-translator#readme",
   "license": "MIT"
 }

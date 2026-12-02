@@ -58,7 +58,7 @@ def git_checkout(root: Path, tag: str, insecure: bool) -> None:
         has_tag = git(root, "rev-parse", "--verify", f"refs/tags/{tag}")
         if has_tag.returncode != 0:
             raise RuntimeError(f"git fetch 失败：{fetched.stderr.strip()[:400]}")
-    switched = git(root, "checkout", "--force", tag, insecure=insecure)
+    switched = git(root, "checkout", tag, insecure=insecure)
     if switched.returncode != 0:
         raise RuntimeError(f"git checkout {tag} 失败：{switched.stderr.strip()[:400]}")
 

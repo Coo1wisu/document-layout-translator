@@ -84,11 +84,13 @@ def fetch_tags(repo: str, timeout: float = DEFAULT_TIMEOUT) -> list[str]:
         with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
             payload = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        if exc.code == 404:
+        code = exc.code
+        exc.close()
+        if code == 404:
             raise RuntimeError(f"仓库不存在或不可见：{repo}") from exc
-        if exc.code == 403:
+        if code == 403:
             raise RuntimeError("GitHub 拒绝请求（可能触发了未认证的速率限制），请稍后再试") from exc
-        raise RuntimeError(f"GitHub 返回 HTTP {exc.code}") from exc
+        raise RuntimeError(f"GitHub 返回 HTTP {code}") from exc
     except urllib.error.URLError as exc:
         reason = getattr(exc, "reason", exc)
         raise RuntimeError(
