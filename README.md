@@ -78,10 +78,23 @@ python scripts/check_update.py
 
 输出当前版本、GitHub 上最新的 tag，以及是否可用。退出码：`0` 已是最新，`1` 有新版本，`2` 检查失败（离线、证书或速率限制）。加 `--json` 便于脚本解析，`--repo owner/name` 可指向镜像或 fork。
 
-升级方式：
+也可以让 agent 直接更新（脚本会判断安装方式）：
+
+```text
+python scripts/update.py --check   # 只看
+python scripts/update.py --yes     # 有新版就更新
+```
+
+- git 安装的目录：取新 tag 并 checkout；
+- 插件管理器装的目录：没有 `.git`，脚本默认不动文件，提示走插件页；确认要覆盖时加 `--force-copy`；
+- DSH 建议直接用插件页升级，避免绕过 profile 的包管理。
+
+手动升级：
 
 - **DSH**：插件页重新添加新 tag 的地址；
 - **其他 agent**：在技能目录里 `git fetch --tags && git checkout v<版本>`，或用 `git clone --branch v<版本>` 整体替换。
+
+更新后当前会话里的技能正文仍是旧内容，新开一轮对话（DSH 重启插件）才会读到新版本。
 
 检查脚本不写文件、不改动已安装内容，联网失败时如实报告，不会凭记忆给出版本号。
 

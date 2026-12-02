@@ -3,7 +3,7 @@ name: document-layout-translator
 description: "Translate PDF, Office, HTML, Markdown, and image documents between Chinese, English, and Japanese while preserving page layout and protected artwork such as logos, stamps, and signatures. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
 compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, and Poppler. Fonts and OCR engines are not bundled. Native DOCX/XLSX/PPTX handling depends on available document, spreadsheet, and presentation capabilities in the host."
 metadata:
-  version: "0.5.2"
+  version: "0.5.3"
   whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into Chinese, English or Japanese and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation
@@ -143,6 +143,17 @@ python scripts/check_update.py
 ```
 
 脚本只依赖 Python 标准库，不写文件、不改动已安装的技能。退出码：0 已是最新，1 有新版本，2 检查失败（离线、证书或速率限制）。检查失败时如实说明网络不可用，不要凭记忆报版本号。
+
+用户说“更新一下 / 升级这个技能”时，按这个顺序做：
+
+1. 运行 `python scripts/update.py --check`，把当前版本、目标版本和安装方式告诉用户；
+2. 有新版本时执行更新：
+   - 本机有 DSH 插件管理器（`plugin_manager` 工具可用）：用 `install_bundle` 重新安装 `git+https://github.com/Coo1wisu/document-layout-translator.git#<新 tag>`，不要直接覆盖 profile 里的文件；
+   - 否则运行 `python scripts/update.py --yes`；目录不是 git 仓库时加 `--force-copy`；
+   - git 报证书错误时，先说明原因，再考虑 `--insecure-git`；
+3. 更新后报告结果，并提醒用户：当前会话里的技能正文仍是旧内容，需要新开一轮对话（DSH 可重启插件）才会生效。
+
+不要替用户升级到 `main` 分支或未打 tag 的提交；只升到发布的 tag。
 
 ## 资源导航
 
