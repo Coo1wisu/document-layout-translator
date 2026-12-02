@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="1200" height="360" viewBox="0 0 1200 360"
+     width="1200" height="380" viewBox="0 0 1200 380"
      role="img" aria-labelledby="title desc">
   <title id="title">Document Layout Translator</title>
   <desc id="desc">A document page becomes a translated page with the same table structure while a red seal remains protected.</desc>
@@ -16,8 +16,8 @@
     </clipPath>
   </defs>
 
-  <rect width="1200" height="360" rx="28" fill="#F2EEE5"/>
-  <rect x="24" y="24" width="1152" height="312" rx="22" fill="#FBF9F4" stroke="#D9D2C5" stroke-width="1.5"/>
+  <rect width="1200" height="380" rx="28" fill="#F2EEE5"/>
+  <rect x="24" y="24" width="1152" height="342" rx="22" fill="#FBF9F4" stroke="#D9D2C5" stroke-width="1.5"/>
   <path d="M670 312H1152" stroke="#DDD5C7" stroke-width="1.5"/>
 
   <g id="title-block" transform="translate(62 58)">
@@ -100,8 +100,8 @@
     </g>
 
     <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif">
-      <text x="662" y="338" fill="#766D62" font-size="15">原始结构</text>
-      <text x="918" y="338" fill="#49665D" font-size="15">目标版式 · 保护区不变</text>
+      <text x="662" y="352" fill="#766D62" font-size="15">原始结构</text>
+      <text x="918" y="352" fill="#49665D" font-size="15">目标版式 · 保护区不变</text>
     </g>
   </g>
 </svg>

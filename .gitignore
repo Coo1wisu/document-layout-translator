@@ -3,3 +3,9 @@ __pycache__/
 .pytest_cache/
 node_modules/
 *.tgz
+
+# 截图工具的临时产物
+assets/readme/_*.png
+assets/readme/_*-report.json
+.shoot-tmp*/
+
