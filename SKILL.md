@@ -3,7 +3,7 @@ name: document-layout-translator
 description: "Translate PDF, Office, HTML, Markdown, and image documents into the user's requested language while preserving page layout and protected artwork such as logos, stamps, and signatures. Chinese, English, and Japanese are the primary tested languages; other languages are supported when the host translation model and available fonts can handle them. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
 compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, and Poppler. Fonts and OCR engines are not bundled. Native DOCX/XLSX/PPTX handling depends on available document, spreadsheet, and presentation capabilities in the host."
 metadata:
-  version: "0.5.9"
+  version: "0.5.10"
   whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into any requested language and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Chinese, English, and Japanese are the primary tested languages; verify font and text-shaping support for other scripts. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation
@@ -34,7 +34,7 @@ metadata:
 
 | 源文件 | 处理路线 |
 | --- | --- |
-| DOCX、XLSX、PPTX | 原生编辑源文件；使用宿主已有的 Word、Excel、演示文稿能力，完成后导出 PDF |
+| DOCX、XLSX、PPTX | 原生编辑源文件并交付原格式；需要核对分页时再导出 PDF，PDF 只作检查，不作交付物 |
 | 有文字层的 PDF | 以原 PDF 为底稿，做坐标级文字覆盖 |
 | 扫描型 PDF 或图片（表格、表单、简单文字页） | 栅格化后做坐标覆盖；红章、签字、Logo 记为保护区，不因此降级 |
 | 扫描型 PDF 或图片（复杂图像、大幅装饰、明显底纹、背景压字） | 改成原文与译文的对照版 |
@@ -87,7 +87,7 @@ python scripts/preflight_document.py <source-file> --json
 
 ### 4. 渲染
 
-Office 文件优先直接编辑原文件并导出。PDF 文字层使用坐标覆盖：
+Office 文件直接编辑原文件，交付仍是原格式（DOCX/XLSX/PPTX）；只有需要核对分页、跨页表格或版式时才临时导出 PDF 检查。PDF 文字层使用坐标覆盖：
 
 1. 按 [pdf-overlay-manifest.md](references/pdf-overlay-manifest.md) 生成清单。
 2. 先生成到新的输出文件，保持源文件不变。
