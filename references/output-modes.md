@@ -6,15 +6,21 @@
 
 | 模式 | 产物 | 适用 | 可编辑 | 页码 |
 |---|---|---|---|---|
-| `in-place` | 原位翻译的 DOCX/PPTX/XLSX | 源文件可编辑 | ✅ | 不变 |
+| `in-place`（默认替换） | 只保留译文的 DOCX/PPTX/XLSX | 单语种源文件 | ✅ | 不变 |
+| `in-place-append` | 原文段 + 译文段并列 | 源文件本身多语种对照，或用户要对照 | ✅ | 会增加 |
 | `overlay` | 原位覆盖的目标语言 PDF | 有文字层的 PDF；坐标可靠的扫描表格/表单 | ❌ | 不变 |
 | `bilingual` | 左右/上下对照 PDF | 扫描件、或需要审阅对照 | ❌ | 一致（拆页时顺延） |
 
 ## 路由规则
 
 ```
-DOCX / XLSX / PPTX
-  → in-place
+DOCX
+  → 单语种：in-place（replace）
+  → 已确认的多语种对照：in-place-append
+  → 用户明确要审阅件时，追加 bilingual
+
+XLSX / PPTX
+  → 使用宿主原生编辑能力
   → 用户明确要审阅件时，追加 bilingual
 
 PDF 有文字层
@@ -61,6 +67,23 @@ overlay 的质量取决于两件事，缺一个就会出「压字」或「重影
 2. **遮罩按字号校准** —— `padding` 至少 `0.25 × 字号`，否则字形比框高时会留残影。
 
 窄格（宽度 < 42pt）一律降到 6.8–8pt，并允许用 `\n` 手动断行；中文比日文宽，不缩就会溢出。
+
+## DOCX 写回与字体
+
+`docx_translate_apply.py` 负责 DOCX 的替换和追加：
+
+- `auto` 只有在检测到两种文字都有足够正文证据时才追加；公司名、编号等少量外语不会触发追加。
+- 追加段只保留段落属性和首个文本 run 的字符格式，不复制书签、域、图形、批注、分页符或超链接。
+- 追加段使用 `numId=0` 关闭段落样式继承来的编号。
+- 输出拒绝与源文件同路径，也拒绝覆盖已有文件，除非显式传 `--overwrite`。
+- 映射默认覆盖全部非空段落，避免漏译；只翻译部分段落时显式加 `--allow-partial-map`。
+- `--font auto` 使用 `detect_fonts.py` 找覆盖完整的字体；找不到时保留源字体并提示。`--font source` 强制保留源字体。
+
+DOCX 写回后运行：
+
+```text
+python scripts/check_translation_output.py --source <源文件> --output <译稿> --layout append
+```
 
 ## bilingual 的排版规则
 

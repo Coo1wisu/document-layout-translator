@@ -20,13 +20,16 @@ MODULES = {
     "pypdf": "pypdf",
     "pdfplumber": "pdfplumber",
     "reportlab": "reportlab",
+    "python-docx": "docx",
+    "fonttools": "fontTools",
 }
 PROFILES = {
     "core": [],
     "pdf": ["Pillow", "pypdf", "pdfplumber", "reportlab"],
     "raster": ["Pillow", "reportlab"],
     "scan": ["Pillow", "reportlab"],
-    "full": ["Pillow", "pypdf", "pdfplumber", "reportlab"],
+    "docx": ["python-docx", "fonttools"],
+    "full": ["Pillow", "pypdf", "pdfplumber", "reportlab", "python-docx", "fonttools"],
 }
 
 

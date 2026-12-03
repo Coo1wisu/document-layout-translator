@@ -75,7 +75,13 @@ git clone https://github.com/Coo1wisu/document-layout-translator.git `
 
 ## 配置
 
-本技能本身不需要 API Key。主要需要准备的是覆盖目标语言的字体；使用 OCR 时，再按本机已有的后端设置连接方式。字体路径和 OCR 端点都通过命令参数或环境变量传入，包内不会保存你的本机配置。
+本技能本身不需要 API Key。先检查目标语言字体是否齐全：
+
+```text
+python scripts/detect_fonts.py --text "<目标语言样本>"
+```
+
+使用 OCR 时，再按本机已有的后端设置连接方式。字体路径、字体族和 OCR 端点都通过命令参数或环境变量传入，包内不会保存你的本机配置。
 
 ## 更新
 
@@ -109,6 +115,9 @@ python scripts/check_environment.py --profile scan
 
 # 已经栅格化的图片
 python scripts/check_environment.py --profile raster
+
+# DOCX 写回与字体检查
+python scripts/check_environment.py --profile docx
 ```
 
 需要 OCR 后端时：
@@ -124,10 +133,11 @@ python scripts/check_environment.py --profile scan --ocr-backend auto
 | 组件 | 用途 |
 |---|---|
 | Python 3.10+ / Pillow / pypdf / pdfplumber / ReportLab | PDF 分析、渲染和质检 |
+| python-docx / fontTools | DOCX 写回、字体族读取与字形覆盖检查 |
 | Poppler (`pdftoppm`, `pdfinfo`) | PDF 逐页转图和视觉检查 |
-| 目标语言字体 | 必须显式指定，包内不附带字体 |
+| 目标语言字体 | PDF 流程必须显式指定；DOCX 默认检测或保留源字体，包内不附带字体 |
 | 可选 OCR | 扫描件文字提取；也可由具备视觉能力的 Agent 识读 |
-| 宿主 Office 能力 | DOCX / XLSX / PPTX 原位编辑 |
+| 宿主 Office 能力 | XLSX / PPTX 原位编辑 |
 
 字体的命令参数和环境变量：
 
@@ -137,6 +147,7 @@ python scripts/check_environment.py --profile scan --ocr-backend auto
 | `render_pdf_overlay.py` | `--font PATH` | `DLT_CJK_FONT` |
 | `compose_bilingual.py` 正文 | `--font-body PATH` | `DLT_CJK_FONT` |
 | `compose_bilingual.py` 标题 | `--font-head PATH` | `DLT_CJK_FONT_HEAD` |
+| `docx_translate_apply.py` | `--font auto/source/字体族` | 自动检测或保留源字体 |
 
 `DLT_CJK_FONT` 和 `DLT_CJK_FONT_HEAD` 是为兼容旧版本保留的变量名，并不限制只能使用中文或 CJK 字体。传入能覆盖目标语言的任意 TTF/TTC 即可。
 
@@ -167,6 +178,18 @@ python scripts/render_pdf_overlay.py --source in.pdf --manifest manifest.json \
 
 - 简单表格或表单：导成正向图片，使用 `render_raster_overlay.py` 覆盖。
 - 复杂背景：每页导出图片，使用 `compose_bilingual.py` 生成对照版。
+
+DOCX 写回：
+
+```text
+python scripts/docx_translate_apply.py \
+  --docx in.docx --map translations.tsv --out out.docx --mode auto
+
+python scripts/check_translation_output.py \
+  --source in.docx --output out.docx --layout auto
+```
+
+`auto` 在单语种文件中替换原文，在确认是多语种对照时于原段后追加译文。输出默认拒绝覆盖已有文件；确实需要时加 `--overwrite`。
 
 ## 安全与可验证性
 
@@ -205,6 +228,10 @@ npm test
 
 当前测试覆盖：
 
+- 跨平台字体候选、字形覆盖和推荐选择；
+- DOCX 单语替换、多语追加、字体保留、编号与外部对象清理；
+- DOCX 覆盖保护、无效映射和重复序号；
+- 追加结构对齐、数字差异、保留语言和页面尺寸检查；
 - 缺术语、完整术语和允许不完整清单；
 - 空译文渲染阻断；
 - 字体参数与环境变量；
@@ -218,7 +245,7 @@ npm test
 - 扫描件是否适合覆盖，取决于文字坐标和背景复杂度；拿不到可靠坐标时，只能转成双语对照或停止。
 - 覆盖版是固定版式，译文不保证可检索或复制。
 - 字体不随包分发，需要你自行提供覆盖目标语言的字体。
-- Office 文件依赖宿主已有的编辑能力。
+- DOCX 使用包内 `python-docx` 写回；XLSX、PPTX 依赖宿主已有的编辑能力。
 - 复杂竖排、任意旋转、特殊矢量图形和非水平文字需要专门适配。
 - 法律、认证、合同等正式文件仍需人工复核术语和法律责任。
 

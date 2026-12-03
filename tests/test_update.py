@@ -13,7 +13,10 @@ import update  # noqa: E402
 
 
 def run(*args, cwd):
-    return subprocess.run(args, cwd=cwd, capture_output=True, text=True, check=True)
+    result = subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+    if result.returncode:
+        raise AssertionError(f"{args} failed ({result.returncode}): {result.stderr}")
+    return result
 
 
 class GitDetectionTest(unittest.TestCase):

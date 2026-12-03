@@ -1,9 +1,9 @@
 ---
 name: document-layout-translator
 description: "Translate PDF, Office, HTML, Markdown, and image documents into the user's requested language while preserving page layout and protected artwork such as logos, stamps, and signatures. Chinese, English, and Japanese are the primary tested languages; other languages are supported when the host translation model and available fonts can handle them. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
-compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, and Poppler. Fonts and OCR engines are not bundled. Native DOCX/XLSX/PPTX handling depends on available document, spreadsheet, and presentation capabilities in the host."
+compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, python-docx, fontTools, and Poppler. Fonts and OCR engines are not bundled. DOCX can be edited with the included script; XLSX/PPTX native editing depends on host spreadsheet and presentation capabilities."
 metadata:
-  version: "0.5.10"
+  version: "0.6.0"
   whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into any requested language and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Chinese, English, and Japanese are the primary tested languages; verify font and text-shaping support for other scripts. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation
@@ -28,13 +28,14 @@ metadata:
 
 第一次使用前运行 `scripts/check_environment.py`。PDF 文字层使用 `--profile pdf`，扫描 PDF 使用 `--profile scan`，已栅格化图片使用 `--profile raster`。需要 OCR 时用 `--ocr-backend auto` 或指定 `tesseract`、`paddleocr`、`rapidocr`、`easyocr`、`xiaomi-ocr`。缺少必需项时先按输出提示安装，不要继续生成成品。
 
-渲染前必须先确定覆盖目标语言字符的字体：清单生成与 PDF 覆盖用 `--font PATH` 或 `DLT_CJK_FONT`，对照版用 `--font-body` / `--font-head` 或对应环境变量。字体不内置，缺失时脚本会报错，不允许静默回退。`DLT_CJK_FONT` 是兼容旧版本的变量名，接受覆盖目标语言的任意 TTF/TTC。
+渲染前先运行 `python scripts/detect_fonts.py --text "<目标语言样本>"` 检查字形覆盖。PDF 清单生成与覆盖用 `--font PATH` 或 `DLT_CJK_FONT`，对照版用 `--font-body` / `--font-head` 或对应环境变量；DOCX 写回默认检测可用字体，检测不到时保留原字体并明确提示。字体不内置，缺失时不得静默当作可用。`DLT_CJK_FONT` 是兼容旧版本的变量名，接受覆盖目标语言的任意 TTF/TTC。
 
 ## 选择路线
 
 | 源文件 | 处理路线 |
 | --- | --- |
-| DOCX、XLSX、PPTX | 原生编辑源文件并交付原格式；需要核对分页时再导出 PDF，PDF 只作检查，不作交付物 |
+| DOCX | 用 `docx_translate_apply.py` 原生编辑并交付 DOCX；单语种默认替换，多语种对照文件段后追加 |
+| XLSX、PPTX | 使用宿主表格/演示能力原生编辑并交付原格式；不套用 DOCX 段落追加脚本 |
 | 有文字层的 PDF | 以原 PDF 为底稿，做坐标级文字覆盖 |
 | 扫描型 PDF 或图片（表格、表单、简单文字页） | 栅格化后做坐标覆盖；红章、签字、Logo 记为保护区，不因此降级 |
 | 扫描型 PDF 或图片（复杂图像、大幅装饰、明显底纹、背景压字） | 改成原文与译文的对照版 |
@@ -87,7 +88,23 @@ python scripts/preflight_document.py <source-file> --json
 
 ### 4. 渲染
 
-Office 文件直接编辑原文件，交付仍是原格式（DOCX/XLSX/PPTX）；只有需要核对分页、跨页表格或版式时才临时导出 PDF 检查。PDF 文字层使用坐标覆盖：
+DOCX 用 `scripts/docx_translate_apply.py` 写回，默认 `--mode auto`：
+
+1. 源文件只有一种语言 → **替换原文**；有足够证据确认是多语种对照（如整份英文 + 越南文）→ **段后追加**；
+2. 译文段只继承段落属性和首个文本 run 的字符格式，不复制书签、域、图形、批注、分页和超链接；
+3. 追加段显式关闭直接编号和样式编号，避免条款编号被复制；
+4. 译文与原文相同的段落（公司名、编号）跳过，不产生重复行；
+5. `--font auto` 自动寻找覆盖目标字符的字体；找不到时保留源字体并提示。也可用 `--font source` 强制保留，或传明确的 Word 字体族名称；
+6. 映射默认必须覆盖所有非空段落；只翻译部分段落时显式加 `--allow-partial-map`；
+7. 输出默认拒绝覆盖已有文件；确需覆盖时显式加 `--overwrite`。
+
+写回后运行交付体检；DOCX 追加模式使用 `--layout append`：
+
+```text
+python scripts/check_translation_output.py --source <源文件> --output <译稿> --layout append --keep-language none
+```
+
+XLSX、PPTX 继续使用宿主已有能力原生编辑。只有需要核对分页、跨页表格或版式时才临时导出 PDF 检查。PDF 文字层使用坐标覆盖：
 
 1. 按 [pdf-overlay-manifest.md](references/pdf-overlay-manifest.md) 生成清单。
 2. 先生成到新的输出文件，保持源文件不变。
@@ -169,5 +186,8 @@ python scripts/check_update.py
 - 需要生成 PDF 覆盖层时，运行 `scripts/render_pdf_overlay.py`。
 - 需要生成原文与译文的对照版时，运行 `scripts/compose_bilingual.py`。
 - 需要处理扫描页或图片页时，运行 `scripts/render_raster_overlay.py`。
+- 需要检查跨平台字体覆盖时，运行 `scripts/detect_fonts.py`。
+- 需要把译文安全写回 DOCX 时，运行 `scripts/docx_translate_apply.py`。
+- 需要在交付前检查结构、数字、重复、来源痕迹与页面尺寸时，运行 `scripts/check_translation_output.py`。
 - 需要确认是否有新版本时，运行 `scripts/check_update.py`。
 - 安装、依赖和兼容范围见 [README.md](README.md)。

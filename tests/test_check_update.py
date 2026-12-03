@@ -32,8 +32,8 @@ class LocalVersionTest(unittest.TestCase):
 
 class CheckTest(unittest.TestCase):
     def test_update_available(self):
-        result = check_update.check("owner/repo", tags=["v0.5.1", "v0.6.0", "v0.5.9"])
-        self.assertEqual(result["latest"], "v0.6.0")
+        result = check_update.check("owner/repo", tags=["v0.5.1", "v0.7.0", "v0.5.9"])
+        self.assertEqual(result["latest"], "v0.7.0")
         self.assertTrue(result["update_available"])
 
     def test_already_latest(self):
