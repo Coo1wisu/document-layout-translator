@@ -26,6 +26,8 @@ FONT_NAMES = re.compile(
     re.I,
 )
 DIGITS = re.compile(r"\d[\d,]*\.?\d+|\d[\d,]*")
+TOKEN_ARTIFACTS = re.compile(r"[\u2581\u0120]|<0x[0-9A-Fa-f]{2,}>")
+PLACEHOLDERS = re.compile(r"〔[^〕]{0,40}核对[^〕]{0,40}〕|TODO|TBD|待补充|待核对|XXX+")
 VIET = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]")
 HAN = re.compile(r"[\u3400-\u9fff]")
 KANA = re.compile(r"[\u3040-\u30ff]")
@@ -184,6 +186,14 @@ def check(
     c3 = [i for i, text in enumerate(output) if FONT_NAMES.search(text)]
     if c3:
         add("C3", "error", "正文出现字体名", [{"index": i, "text": output[i][:80]} for i in c3[:10]])
+
+    c9 = [i for i, text in enumerate(output) if TOKEN_ARTIFACTS.search(text)]
+    if c9:
+        add("C9", "error", "正文出现 tokenizer 伪影", [{"index": i, "text": output[i][:80]} for i in c9[:10]])
+
+    c10 = [i for i, text in enumerate(output) if PLACEHOLDERS.search(text)]
+    if c10:
+        add("C10", "error", "正文出现占位符", [{"index": i, "text": output[i][:80]} for i in c10[:10]])
 
     c4 = [i for i in range(1, len(output)) if output[i] and output[i] == output[i - 1]]
     if c4:

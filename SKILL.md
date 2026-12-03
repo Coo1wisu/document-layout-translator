@@ -3,7 +3,7 @@ name: document-layout-translator
 description: "Translate PDF, Office, HTML, Markdown, and image documents into the user's requested language while preserving page layout and protected artwork such as logos, stamps, and signatures. Chinese, English, and Japanese are the primary tested languages; other languages are supported when the host translation model and available fonts can handle them. Use when the user wants a translated document rather than plain text; do not use for ordinary text-only translation or when free reflow and redesign are acceptable."
 compatibility: "Core instructions are host-neutral. PDF and raster renderers are tested on Windows with Python 3.10+, Pillow, ReportLab, pypdf, pdfplumber, python-docx, fontTools, and Poppler. Fonts and OCR engines are not bundled. DOCX can be edited with the included script; XLSX/PPTX native editing depends on host spreadsheet and presentation capabilities."
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
   whenToUse: "Use when the user asks to translate a document file (PDF, DOCX/XLSX/PPTX, HTML, scanned image) into any requested language and wants the original layout kept — tables aligned, logos/stamps/signatures untouched, numbers and part numbers unchanged. Chinese, English, and Japanese are the primary tested languages; verify font and text-shaping support for other scripts. Do not use when the user only needs the text content, or when a redesigned/reflowed output is fine."
   distilled-by: Codex
   source-project: document-layout-translation
@@ -83,6 +83,13 @@ python scripts/preflight_document.py <source-file> --json
 - 单词、编号和单位避免在中间断行。
 
 语言与 QA 细节见 [localization-qa.md](references/localization-qa.md)。
+
+硬规则（违反即判不合格）：
+
+- 数字、编号、日期、金额、单位、型号、标准号一律**原样保留**，不得改写成占位符（如「〔数字请核对〕」）或自行换算；
+- 禁止在正文出现 tokenizer 标记（`▁`、`Ġ`、`<0x..>`）、RTF 控制符（`\fs22`、`\bord1`）或字体名（宋体/黑体/PingFang）；
+- 不得引入外部来源痕迹（维基、URL、「原始内容存档于」）；
+- 交付前必须运行 `scripts/check_translation_output.py` 并通过，未通过不得交付。
 
 完成标准：所有译文语义完整，技术术语一致，专有内容未被误译。
 

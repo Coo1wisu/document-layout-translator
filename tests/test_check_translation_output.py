@@ -93,6 +93,14 @@ class CheckerTest(unittest.TestCase):
         result = self.run_check(["English output"], ["中文原文"], keep="zh")
         self.assertIn("C7", self.codes(result))
 
+    def test_tokenizer_artifacts(self):
+        result = self.run_check(["▁{CENNG TY", "正常中文"])
+        self.assertIn("C9", self.codes(result))
+
+    def test_placeholder_text(self):
+        result = self.run_check(["金额为〔数字或编号请核对英文原文〕"])
+        self.assertIn("C10", self.codes(result))
+
     def test_missing_translation_warns(self):
         result = self.run_check(["", "有译文"], ["English one", "English two"])
         self.assertIn("C8", self.codes(result))
