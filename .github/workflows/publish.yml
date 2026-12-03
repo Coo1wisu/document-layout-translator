@@ -14,21 +14,9 @@
 #   6. npm publish --provenance --access public
 name: publish
 
+# 当前为手动触发：Trusted Publishing 尚未稳定生效，自动触发会在每次 push 时
+# 跑一遍并失败。需要时在 Actions 页面点 Run workflow，或在本地 npm publish。
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'package.json'
-      - 'SKILL.md'
-      - 'README.md'
-      - 'LICENSE'
-      - 'requirements.txt'
-      - 'cordis.patch.yml'
-      - 'lib/**'
-      - 'scripts/**'
-      - 'references/**'
-      - 'assets/**'
-      - '.github/workflows/publish.yml'
   workflow_dispatch: {}
 
 permissions:
