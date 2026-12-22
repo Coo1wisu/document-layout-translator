@@ -14,9 +14,22 @@
 #   6. npm publish --provenance --access public
 name: publish
 
-# 当前为手动触发：Trusted Publishing 尚未稳定生效，自动触发会在每次 push 时
-# 跑一遍并失败。需要时在 Actions 页面点 Run workflow，或在本地 npm publish。
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'SKILL.md'
+      - 'README.md'
+      - 'LICENSE'
+      - 'requirements.txt'
+      - 'cordis.patch.yml'
+      - 'lib/**'
+      - 'scripts/**'
+      - 'references/**'
+      - 'assets/**'
+      - 'tests/**'
+      - '.github/workflows/publish.yml'
   workflow_dispatch: {}
 
 permissions:
@@ -116,6 +129,14 @@ jobs:
         run: |
           set -o pipefail
           npm test 2>&1 | tee /tmp/test.log
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            # 失败摘要写成 annotation，未登录也能通过 check-runs API 读到
+            grep -nE '^(FAIL|ERROR|FAILED):|^Ran [0-9]+ tests|^FAILED \(|Traceback|Error:|AssertionError|skipped' /tmp/test.log | tail -n 25 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit "$status"
+          fi
           if grep -Eq 'OK \(skipped=[1-9]|skipped [1-9]' /tmp/test.log; then
             echo "存在被跳过的测试，请检查字体与依赖"
             exit 1
