@@ -1,0 +1,46 @@
+npm warn Unknown user config "always-auth". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice
+npm notice 📦  @kwisu/document-layout-translator@0.6.6
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 10.8kB README.md
+npm notice 13.4kB SKILL.md
+npm notice 6.2kB assets/readme/hero.svg
+npm notice 182B cordis.patch.yml
+npm notice 3.6kB lib/index.js
+npm notice 1.7kB package.json
+npm notice 3.2kB references/format-routing.md
+npm notice 3.1kB references/localization-qa.md
+npm notice 2.5kB references/ocr-backends.md
+npm notice 7.0kB references/output-modes.md
+npm notice 3.0kB references/pdf-overlay-manifest.md
+npm notice 3.7kB references/scanned-forms.md
+npm notice 108B requirements.txt
+npm notice 11.3kB scripts/build_overlay_manifest.py
+npm notice 9.8kB scripts/check_environment.py
+npm notice 13.0kB scripts/check_translation_output.py
+npm notice 6.9kB scripts/check_update.py
+npm notice 11.3kB scripts/compose_bilingual.py
+npm notice 7.8kB scripts/detect_fonts.py
+npm notice 10.4kB scripts/docx_translate_apply.py
+npm notice 5.1kB scripts/extract_pdf_text_chunks.py
+npm notice 5.0kB scripts/preflight_document.py
+npm notice 17.6kB scripts/render_pdf_overlay.py
+npm notice 17.0kB scripts/render_raster_overlay.py
+npm notice 7.4kB scripts/update.py
+npm notice Tarball Details
+npm notice name: @kwisu/document-layout-translator
+npm notice version: 0.6.6
+npm notice filename: kwisu-document-layout-translator-0.6.6.tgz
+npm notice package size: 58.8 kB
+npm notice unpacked size: 182.1 kB
+npm notice shasum: 84bf4a6036481c43b6beec3935f1df9211e93931
+npm notice integrity: sha512-ujox+62LfvAgJ[...]lepwTvUfCiPTQ==
+npm notice total files: 26
+npm notice
+npm notice npm tokens that bypass 2FA are being restricted for account changes and direct publishing. Learn how to prepare: https://gh.io/npm-gat-bypass2fa-deprecation
+npm notice Publishing to https://registry.npmjs.org/ with tag latest and public access
+npm notice publish Signed provenance statement with source and build information from GitHub Actions
+npm notice publish Provenance statement published to transparency log: https://search.sigstore.dev/?logIndex=4538319324
+npm notice Your package is being processed and may take a few minutes to become available.
++ @kwisu/document-layout-translator@0.6.6

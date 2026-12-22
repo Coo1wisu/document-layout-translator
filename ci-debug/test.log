@@ -1,0 +1,91 @@
+npm warn Unknown user config "always-auth". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @kwisu/document-layout-translator@0.6.6 test
+> node tests/run-tests.mjs
+
+[test] 使用 Python: python3
+test_auto_landscape_image_uses_side_page (test_bilingual_compose.BilingualComposeTest.test_auto_landscape_image_uses_side_page) ... ok
+test_auto_mixes_orientation_per_page (test_bilingual_compose.BilingualComposeTest.test_auto_mixes_orientation_per_page) ... ok
+test_auto_portrait_image_uses_stack_page (test_bilingual_compose.BilingualComposeTest.test_auto_portrait_image_uses_stack_page) ... ok
+test_explicit_side_overrides_portrait_image (test_bilingual_compose.BilingualComposeTest.test_explicit_side_overrides_portrait_image) ... ok
+test_font_from_environment_is_used (test_bilingual_compose.BilingualComposeTest.test_font_from_environment_is_used) ... ok
+test_long_text_splits_into_multiple_pages (test_bilingual_compose.BilingualComposeTest.test_long_text_splits_into_multiple_pages) ... ok
+test_missing_font_exits_nonzero (test_bilingual_compose.BilingualComposeTest.test_missing_font_exits_nonzero) ... ok
+test_allow_incomplete_keeps_empty_text_and_exits_zero (test_build_overlay_manifest.BuildOverlayManifestTests.test_allow_incomplete_keeps_empty_text_and_exits_zero) ... ok
+test_complete_terms_exit_zero_and_status_ok (test_build_overlay_manifest.BuildOverlayManifestTests.test_complete_terms_exit_zero_and_status_ok) ... ok
+test_existing_output_requires_overwrite (test_build_overlay_manifest.BuildOverlayManifestTests.test_existing_output_requires_overwrite) ... ok
+test_font_requires_flag_or_environment (test_build_overlay_manifest.BuildOverlayManifestTests.test_font_requires_flag_or_environment) ... ok
+test_missing_terms_keeps_empty_text_and_marks_incomplete (test_build_overlay_manifest.BuildOverlayManifestTests.test_missing_terms_keeps_empty_text_and_marks_incomplete) ... ok
+test_append_layout_does_not_double_count_original_text (test_check_translation_output.CheckerTest.test_append_layout_does_not_double_count_original_text) ... ok
+test_bare_rtf_control_word (test_check_translation_output.CheckerTest.test_bare_rtf_control_word) ... ok
+test_clean_output_passes (test_check_translation_output.CheckerTest.test_clean_output_passes) ... ok
+test_duplicate_paragraphs (test_check_translation_output.CheckerTest.test_duplicate_paragraphs) ... ok
+test_external_source_marks (test_check_translation_output.CheckerTest.test_external_source_marks) ... ok
+test_font_name_in_body (test_check_translation_output.CheckerTest.test_font_name_in_body) ... ok
+test_kept_chinese_changed (test_check_translation_output.CheckerTest.test_kept_chinese_changed) ... ok
+test_kept_english_changed (test_check_translation_output.CheckerTest.test_kept_english_changed) ... ok
+test_kept_language_changed (test_check_translation_output.CheckerTest.test_kept_language_changed) ... ok
+test_kept_language_untouched (test_check_translation_output.CheckerTest.test_kept_language_untouched) ... ok
+test_missing_translation_warns (test_check_translation_output.CheckerTest.test_missing_translation_warns) ... ok
+test_number_mismatch (test_check_translation_output.CheckerTest.test_number_mismatch) ... ok
+test_page_size_change_is_reported (test_check_translation_output.CheckerTest.test_page_size_change_is_reported) ... ok
+test_placeholder_text (test_check_translation_output.CheckerTest.test_placeholder_text) ... ok
+test_repeated_sentence (test_check_translation_output.CheckerTest.test_repeated_sentence) ... ok
+test_rtf_residue (test_check_translation_output.CheckerTest.test_rtf_residue) ... ok
+test_short_duplicate_paragraph (test_check_translation_output.CheckerTest.test_short_duplicate_paragraph) ... ok
+test_tokenizer_artifacts (test_check_translation_output.CheckerTest.test_tokenizer_artifacts) ... ok
+test_already_latest (test_check_update.CheckTest.test_already_latest) ... ok
+test_empty_tags (test_check_update.CheckTest.test_empty_tags) ... ok
+test_exit_code_when_update_available (test_check_update.CheckTest.test_exit_code_when_update_available) ... ok
+test_ignores_non_version_tags (test_check_update.CheckTest.test_ignores_non_version_tags) ... ok
+test_update_available (test_check_update.CheckTest.test_update_available) ... ok
+test_reads_skill_metadata (test_check_update.LocalVersionTest.test_reads_skill_metadata) ... ok
+test_is_newer (test_check_update.VersionParsingTest.test_is_newer) ... ok
+test_parse_plain_and_prefixed (test_check_update.VersionParsingTest.test_parse_plain_and_prefixed) ... ok
+test_company_name_does_not_trigger_append (test_docx_apply_modes.AutoModeTest.test_company_name_does_not_trigger_append) ... ok
+test_monolingual_replaces (test_docx_apply_modes.AutoModeTest.test_monolingual_replaces) ... ok
+test_multilingual_appends (test_docx_apply_modes.AutoModeTest.test_multilingual_appends) ... ok
+test_append_clone_drops_external_objects_but_keeps_run_format (test_docx_apply_modes.FormattingTest.test_append_clone_drops_external_objects_but_keeps_run_format) ... ok
+test_append_disables_direct_and_style_numbering (test_docx_apply_modes.FormattingTest.test_append_disables_direct_and_style_numbering) ... ok
+test_auto_font_keeps_source_for_latin_target (test_docx_apply_modes.FormattingTest.test_auto_font_keeps_source_for_latin_target) ... ok
+test_source_font_is_preserved_and_explicit_font_is_applied (test_docx_apply_modes.FormattingTest.test_source_font_is_preserved_and_explicit_font_is_applied) ... ok
+test_refuses_existing_output_without_overwrite (test_docx_apply_modes.SafetyTest.test_refuses_existing_output_without_overwrite) ... ok
+test_refuses_source_as_output (test_docx_apply_modes.SafetyTest.test_refuses_source_as_output) ... ok
+test_rejects_invalid_and_duplicate_map_indexes (test_docx_apply_modes.SafetyTest.test_rejects_invalid_and_duplicate_map_indexes) ... ok
+test_rejects_missing_mapping_unless_explicitly_allowed (test_docx_apply_modes.SafetyTest.test_rejects_missing_mapping_unless_explicitly_allowed) ... ok
+test_fonttools_unavailable_degrades_to_unknown (test_fonts_and_inline.DetectFontsTest.test_fonttools_unavailable_degrades_to_unknown) ... ok
+test_main_fails_when_no_font_covers_requested_text (test_fonts_and_inline.DetectFontsTest.test_main_fails_when_no_font_covers_requested_text) ... ok
+test_platform_candidates_include_platform_specific_fonts (test_fonts_and_inline.DetectFontsTest.test_platform_candidates_include_platform_specific_fonts) ... ok
+test_recommendation_returns_none_when_no_font_covers_text (test_fonts_and_inline.DetectFontsTest.test_recommendation_returns_none_when_no_font_covers_text) ... ok
+test_recommendation_skips_first_font_when_it_is_missing_glyphs (test_fonts_and_inline.DetectFontsTest.test_recommendation_skips_first_font_when_it_is_missing_glyphs) ... ok
+test_font_override_replaces_manifest_path (test_render_overlay_guards.RenderOverlayGuardTests.test_font_override_replaces_manifest_path) ... ok
+test_pdf_command_rejects_empty_text_with_mask (test_render_overlay_guards.RenderOverlayGuardTests.test_pdf_command_rejects_empty_text_with_mask) ... ok
+test_pdf_command_still_renders_non_empty_text (test_render_overlay_guards.RenderOverlayGuardTests.test_pdf_command_still_renders_non_empty_text) ... ok
+test_pdf_parser_allows_empty_text_without_mask (test_render_overlay_guards.RenderOverlayGuardTests.test_pdf_parser_allows_empty_text_without_mask) ... ok
+test_pdf_parser_rejects_empty_text_with_mask (test_render_overlay_guards.RenderOverlayGuardTests.test_pdf_parser_rejects_empty_text_with_mask) ... ok
+test_raster_command_rejects_empty_text_with_mask (test_render_overlay_guards.RenderOverlayGuardTests.test_raster_command_rejects_empty_text_with_mask) ... ok
+test_raster_parser_allows_empty_text_without_mask (test_render_overlay_guards.RenderOverlayGuardTests.test_raster_parser_allows_empty_text_without_mask) ... ok
+test_raster_parser_rejects_empty_text_with_mask (test_render_overlay_guards.RenderOverlayGuardTests.test_raster_parser_rejects_empty_text_with_mask) ... ok
+test_checkout_moves_worktree_to_tag (test_update.GitCheckoutTest.test_checkout_moves_worktree_to_tag) ... ok
+test_dirty_worktree_is_not_discarded (test_update.GitCheckoutTest.test_dirty_worktree_is_not_discarded) ... ok
+test_missing_tag_fails_loudly (test_update.GitCheckoutTest.test_missing_tag_fails_loudly) ... ok
+test_git_directory_detected (test_update.GitDetectionTest.test_git_directory_detected) ... ok
+test_plain_directory_is_not_git (test_update.GitDetectionTest.test_plain_directory_is_not_git) ... ok
+test_check_mode_does_not_modify (test_update.MainFlowTest.test_check_mode_does_not_modify) ... 检查失败：仓库不存在或不可见：nonexistent-owner/nonexistent-repo
+ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 5.488s
+
+OK
+✔ list() 返回 1 条 candidate，name/description/whenToUse 均可用 (1.753552ms)
+✔ get() 返回 content，且包含 SKILL.md 正文片段 (0.561703ms)
+✔ whenToUse 取值优先级：metadata > 顶层 whenToUse > description (0.260381ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.657651
