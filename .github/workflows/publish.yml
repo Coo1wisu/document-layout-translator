@@ -151,7 +151,8 @@ jobs:
           git checkout -B ci-debug
           mkdir -p ci-debug
           if [ -f /tmp/test.log ]; then cp /tmp/test.log ci-debug/test.log; else echo 'no test log' > ci-debug/test.log; fi
-          git add -f ci-debug/test.log
+          if [ -f /tmp/publish.log ]; then cp /tmp/publish.log ci-debug/publish.log; fi
+          git add -f ci-debug/test.log ci-debug/publish.log 2>/dev/null || git add -f ci-debug/test.log
           git commit -m "ci: debug log for ${{ github.sha }}" || true
           git push -f origin ci-debug
 
@@ -177,4 +178,6 @@ jobs:
           NODE
 
       - name: 发布到 npm
-        run: npm publish --provenance --access public
+        run: |
+          set -o pipefail
+          npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
