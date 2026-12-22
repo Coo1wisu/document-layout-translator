@@ -143,19 +143,6 @@ jobs:
             exit 1
           fi
 
-      - name: 失败时把测试日志推到 ci-debug 分支
-        if: failure()
-        run: |
-          git config user.name  'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git checkout -B ci-debug
-          mkdir -p ci-debug
-          if [ -f /tmp/test.log ]; then cp /tmp/test.log ci-debug/test.log; else echo 'no test log' > ci-debug/test.log; fi
-          if [ -f /tmp/publish.log ]; then cp /tmp/publish.log ci-debug/publish.log; fi
-          git add -f ci-debug/test.log ci-debug/publish.log 2>/dev/null || git add -f ci-debug/test.log
-          git commit -m "ci: debug log for ${{ github.sha }}" || true
-          git push -f origin ci-debug
-
       - name: 校验包内容
         run: |
           npm pack --dry-run --json > /tmp/pack.json
@@ -181,3 +168,16 @@ jobs:
         run: |
           set -o pipefail
           npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
+
+      - name: 失败时把测试日志推到 ci-debug 分支
+        if: failure()
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B ci-debug
+          mkdir -p ci-debug
+          if [ -f /tmp/test.log ]; then cp /tmp/test.log ci-debug/test.log; else echo 'no test log' > ci-debug/test.log; fi
+          if [ -f /tmp/publish.log ]; then cp /tmp/publish.log ci-debug/publish.log; fi
+          git add -f ci-debug/test.log ci-debug/publish.log 2>/dev/null || git add -f ci-debug/test.log
+          git commit -m "ci: debug log for ${{ github.sha }}" || true
+          git push -f origin ci-debug
