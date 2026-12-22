@@ -181,3 +181,6 @@ jobs:
           git add -f ci-debug/test.log ci-debug/publish.log 2>/dev/null || git add -f ci-debug/test.log
           git commit -m "ci: debug log for ${{ github.sha }}" || true
           git push -f origin ci-debug
+
+# Trusted Publisher configured on npmjs (Coo1wisu/document-layout-translator, publish.yml); run validates it.
+
