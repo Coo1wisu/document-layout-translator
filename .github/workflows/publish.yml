@@ -167,10 +167,12 @@ jobs:
       - name: 发布到 npm
         run: |
           set -o pipefail
+          npm --version
           npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
+          echo "npm exit: ${PIPESTATUS[0]}"
 
-      - name: 失败时把测试日志推到 ci-debug 分支
-        if: failure()
+      - name: 把测试与发布日志推到 ci-debug 分支
+        if: always()
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
