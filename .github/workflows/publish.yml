@@ -41,7 +41,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DLT_CJK_FONT: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+  # reportlab 不支持 CFF(PostScript) 轮廓的 Noto CJK OTC；改用 TrueType 轮廓的文泉驿正黑
+  DLT_CJK_FONT: /usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
 
 jobs:
   publish:
@@ -63,7 +64,7 @@ jobs:
       - name: 安装 CJK 字体
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
+          sudo apt-get install -y fonts-wqy-zenhei
           test -f "$DLT_CJK_FONT"
 
       - name: 安装 Python 依赖
