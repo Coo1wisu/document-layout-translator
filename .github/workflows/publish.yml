@@ -33,7 +33,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
   id-token: write # OIDC，Trusted Publishing 必需
 
 concurrency:
@@ -141,6 +141,18 @@ jobs:
             echo "存在被跳过的测试，请检查字体与依赖"
             exit 1
           fi
+
+      - name: 失败时把测试日志推到 ci-debug 分支
+        if: failure()
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B ci-debug
+          mkdir -p ci-debug
+          if [ -f /tmp/test.log ]; then cp /tmp/test.log ci-debug/test.log; else echo 'no test log' > ci-debug/test.log; fi
+          git add -f ci-debug/test.log
+          git commit -m "ci: debug log for ${{ github.sha }}" || true
+          git push -f origin ci-debug
 
       - name: 校验包内容
         run: |
